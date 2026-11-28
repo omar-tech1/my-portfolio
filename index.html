@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Omar Mohamed — Frontend Developer</title>
+  <meta name="description" content="Frontend developer based in Assiut, Egypt. HTML, CSS, JavaScript and React." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <!-- EDIT: icons are made from assets/avatar.jpg; replace the files to change them -->
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+</head>
+<body>
+
+  <!-- thin lime line that fills as you scroll -->
+  <div class="progress"><span id="progressBar"></span></div>
+
+  <!-- soft light that follows the mouse -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ============ FLOATING AVAILABILITY PILL ============ -->
+  <a class="pill" href="#contact" id="pill">
+    <!-- EDIT: assets/avatar.jpg is a tight face crop of your photo -->
+    <img src="assets/avatar.jpg" alt="" />
+    <span class="pill-dot"></span>
+    <span>Available for work</span>
+  </a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="logo" href="#top">OMAR<span>.</span></a>
+
+    <!-- nav bar: transparent with an 8px blur, links right - like the reference -->
+    <div class="nav-bar">
+      <nav class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn btn-lime btn-sm" href="https://github.com/omar-tech1" target="_blank" rel="noopener">
+        GitHub <span class="arr">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-text">
+          <p class="eyebrow">Hi, I'm <strong>Omar Mohamed</strong></p>
+
+          <!-- EDIT: your headline, one short line each. Keep it under ~10 characters per line. -->
+          <h1 class="hero-title">
+            <span class="line"><span>FRONTEND</span></span>
+            <span class="line"><span>DEVELOPER</span></span>
+            <span class="line"><span>BUILDING</span></span>
+            <span class="line dim"><span>WEB APPS.</span></span>
+          </h1>
+
+          <p class="hero-sub">
+            I build responsive interfaces with HTML, CSS and JavaScript, and I'm
+            going deeper into React. Based in Assiut, Egypt — most of what you see
+            below is real work, live on the internet.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-lime magnetic" href="#work">See my work <span class="arr">→</span></a>
+            <a class="btn btn-ghost magnetic" href="https://github.com/omar-tech1" target="_blank" rel="noopener">All repositories</a>
+          </div>
+
+          <!-- EDIT: your links -->
+          <ul class="socials">
+            <li><a href="https://github.com/omar-tech1" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="mailto:codemarvei11@gmail.com">Email ↗</a></li>
+            <li><a href="https://wa.me/201284717220" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="hero-photo">
+          <!-- EDIT: replace assets/omar.jpg with a newer photo, same filename -->
+          <img src="assets/omar.jpg" alt="Omar Mohamed" />
+        </div>
+      </div>
+
+      <div class="scroll-cue">
+        <span></span>
+        Scroll
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>HTML</span><i></i><span>CSS</span><i></i><span>JAVASCRIPT</span><i></i>
+          <span class="hot">REACT</span><i></i><span>RESPONSIVE LAYOUTS</span><i></i>
+          <span>ARABIC RTL</span><i></i><span>GIT &amp; GITHUB</span><i></i>
+        </div>
+        <div class="marquee-group">
+          <span>HTML</span><i></i><span>CSS</span><i></i><span>JAVASCRIPT</span><i></i>
+          <span class="hot">REACT</span><i></i><span>RESPONSIVE LAYOUTS</span><i></i>
+          <span>ARABIC RTL</span><i></i><span>GIT &amp; GITHUB</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats-section">
+      <div class="stats">
+        <div class="stat reveal">
+          <div class="stat-num"><span data-count="35">0</span></div>
+          <div class="stat-label">Public repositories</div>
+          <div class="stat-sub">All of them on GitHub</div>
+        </div>
+        <div class="stat reveal" data-delay="90">
+          <div class="stat-num"><span data-count="3">0</span></div>
+          <div class="stat-label">Live sites</div>
+          <div class="stat-sub">Deployed and clickable</div>
+        </div>
+        <div class="stat reveal" data-delay="180">
+          <div class="stat-num"><span data-count="2024">0</span></div>
+          <div class="stat-label">Building since</div>
+          <div class="stat-sub">First repo, February 2024</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="h2">Selected work</h2>
+          <a class="link-arrow" href="https://github.com/omar-tech1?tab=repositories" target="_blank" rel="noopener">
+            See them all <span>→</span>
+          </a>
+        </div>
+
+        <!-- Project 01 -->
+        <article class="project reveal">
+          <a class="project-media" href="https://omar-tech1.github.io/EduSchedule/" target="_blank" rel="noopener">
+            <span class="badge">Featured</span>
+            <span class="project-arrow">↗</span>
+            <span class="shot-frame"><img src="assets/shot-eduschedule.jpg" alt="EduSchedule homepage" loading="lazy" /></span>
+          </a>
+          <div class="project-text">
+            <h3>EduSchedule</h3>
+            <p>
+              A university timetable site for the Faculty of Specific Education:
+              department and year schedules, a one-page print layout, and an admin
+              dashboard for setting everything up. Arabic-first and right-to-left.
+            </p>
+            <ul class="tags"><li>React</li><li>CSS</li><li>RTL</li><li>GitHub Pages</li></ul>
+            <div class="links">
+              <a href="https://omar-tech1.github.io/EduSchedule/" target="_blank" rel="noopener">Live site ↗</a>
+              <a href="https://github.com/omar-tech1/EduSchedule" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </div>
+          <span class="project-index">01</span>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="project flip reveal">
+          <a class="project-media" href="https://shaarawi-web.vercel.app" target="_blank" rel="noopener">
+            <span class="project-arrow">↗</span>
+            <span class="shot-frame"><img src="assets/shot-shaarawi.jpg" alt="Shaarawi pitch booking page" loading="lazy" /></span>
+          </a>
+          <div class="project-text">
+            <h3>Shaarawi Pitch</h3>
+            <p>
+              A booking site for a football pitch, written in TypeScript and live on
+              Vercel. Fully Arabic, right-to-left, built around a simple booking flow.
+            </p>
+            <ul class="tags"><li>TypeScript</li><li>RTL</li><li>Vercel</li></ul>
+            <div class="links">
+              <a href="https://shaarawi-web.vercel.app" target="_blank" rel="noopener">Live site ↗</a>
+              <a href="https://github.com/omar-tech1/shaarawi-websitee" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </div>
+          <span class="project-index">02</span>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="project reveal">
+          <a class="project-media" href="https://omar-tech1.github.io/Todo/" target="_blank" rel="noopener">
+            <span class="project-arrow">↗</span>
+            <span class="shot-frame"><img src="assets/shot-todo.jpg" alt="Todo app" loading="lazy" /></span>
+          </a>
+          <div class="project-text">
+            <h3>Todo</h3>
+            <p>A small to-do app in plain JavaScript — add, check off, delete — deployed on GitHub Pages.</p>
+            <ul class="tags"><li>JavaScript</li><li>CSS</li><li>GitHub Pages</li></ul>
+            <div class="links">
+              <a href="https://omar-tech1.github.io/Todo/" target="_blank" rel="noopener">Live site ↗</a>
+              <a href="https://github.com/omar-tech1/Todo" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </div>
+          <span class="project-index">03</span>
+        </article>
+
+        <!-- Project 04 -->
+        <article class="project flip reveal">
+          <a class="project-media" href="https://github.com/omar-tech1/REPO-FINDER" target="_blank" rel="noopener">
+            <span class="project-arrow">↗</span>
+            <span class="shot-frame"><img src="assets/shot-repofinder.jpg" alt="Repo Finder search results" loading="lazy" /></span>
+          </a>
+          <div class="project-text">
+            <h3>Repo Finder</h3>
+            <p>
+              Searches GitHub users and organisations through the public API and shows
+              the results as cards, with loading and empty states.
+            </p>
+            <ul class="tags"><li>JavaScript</li><li>Fetch API</li><li>CSS</li></ul>
+            <div class="links">
+              <a href="https://github.com/omar-tech1/REPO-FINDER" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </div>
+          <span class="project-index">04</span>
+        </article>
+
+        <div class="more reveal">
+          <p>Thirty more repositories, from landing pages to small experiments.</p>
+          <a class="btn btn-ghost magnetic" href="https://github.com/omar-tech1?tab=repositories" target="_blank" rel="noopener">Open GitHub <span class="arr">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES / ACCORDION ============ -->
+    <section class="section" id="services">
+      <div class="wrap services-grid">
+        <div class="reveal">
+          <h2 class="h2">What I can<br />do for you</h2>
+          <p class="services-sub">A quick look at the work I take on right now.</p>
+        </div>
+
+        <div class="accordion reveal" data-delay="100">
+          <div class="acc-item open">
+            <button class="acc-head" type="button">
+              <span class="acc-num">1.</span>
+              <span class="acc-title">Frontend development</span>
+              <span class="chev">⌄</span>
+            </button>
+            <div class="acc-body"><p>Turning a design or an idea into a working page: semantic HTML, modern CSS, and JavaScript that behaves.</p></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head" type="button">
+              <span class="acc-num">2.</span>
+              <span class="acc-title">Responsive &amp; Arabic layouts</span>
+              <span class="chev">⌄</span>
+            </button>
+            <div class="acc-body"><p>Sites that hold up from a 320px phone to a wide screen, and that read correctly right-to-left.</p></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head" type="button">
+              <span class="acc-num">3.</span>
+              <span class="acc-title">React interfaces</span>
+              <span class="chev">⌄</span>
+            </button>
+            <div class="acc-body"><p>Components, state and small apps. I'm building this up now — the EduSchedule dashboard is the first real one.</p></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head" type="button">
+              <span class="acc-num">4.</span>
+              <span class="acc-title">Fixing &amp; polishing</span>
+              <span class="chev">⌄</span>
+            </button>
+            <div class="acc-body"><p>Already have a site that feels off? Spacing, mobile breakpoints, loading states, small bugs — I like those jobs.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="reveal">
+          <!-- EDIT: this is the one paragraph that should sound like you -->
+          <p class="about-lead">
+            I like the moment a messy layout turns into something that
+            <em>just works</em> — on a laptop, on a phone, and in Arabic.
+          </p>
+          <p class="about-body">
+            I started with HTML and CSS templates in 2024 and kept going from there.
+            Now I build full pages and small apps: schedules, dashboards, booking
+            flows, print styles. I care about the details you only notice when
+            they're missing — spacing, loading states, what happens on a small
+            screen. Right now I'm learning React properly.
+          </p>
+        </div>
+
+        <div class="reveal" data-delay="100">
+          <!-- EDIT: add or remove chips to match what you actually use -->
+          <ul class="skills">
+            <li class="chip">HTML</li>
+            <li class="chip">CSS</li>
+            <li class="chip">JavaScript</li>
+            <li class="chip">React <span class="chip-note">learning</span></li>
+            <li class="chip">Responsive design</li>
+            <li class="chip">Arabic RTL UI</li>
+            <li class="chip">Git &amp; GitHub</li>
+            <li class="chip">TypeScript <span class="chip-note">basics</span></li>
+          </ul>
+
+          <p class="note">Open to freelance work and junior frontend roles. Remote or in Assiut.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="wrap reveal">
+        <p class="eyebrow">Contact</p>
+        <h2 class="contact-title">
+          Got a project?<br />
+          <span class="dim">Let's build it.</span>
+        </h2>
+        <!-- EDIT: your real email, in both places -->
+        <a class="btn btn-lime btn-big magnetic" href="mailto:codemarvei11@gmail.com">codemarvei11@gmail.com <span class="arr">→</span></a>
+
+        <!-- EDIT: your WhatsApp number. 20 is Egypt's country code and the leading 0 is dropped. -->
+        <a class="contact-wa magnetic" href="https://wa.me/201284717220" target="_blank" rel="noopener">
+          <span class="wa-dot"></span>
+          <span>WhatsApp</span>
+          <strong>01284717220</strong>
+          <span class="arr">↗</span>
+        </a>
+
+        <p class="contact-sub">Or find me on <a href="https://github.com/omar-tech1" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Omar Mohamed</span>
+      <!-- EDIT: your footer tagline -->
+      <span>Frontend developer · </span>
+    </div>
+  </footer>
+
+  <!-- ============ MUSIC BUTTON (fixed, bottom right) ============ -->
+
+  <audio id="track" src="assets/track.mp3" preload="metadata" loop></audio>
+
+  <button class="music" id="music" type="button" aria-label="Play music" aria-pressed="false">
+    <span class="music-ring"></span>
+    <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.2v13.6L19 12 8.5 5.2z" /></svg>
+    <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.3" /><rect x="13.4" y="5" width="3.6" height="14" rx="1.3" /></svg>
+    <span class="music-label">Play music</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
