@@ -32,7 +32,7 @@ PROJECTS
   Four projects, each with a real screenshot of the actual site:
     EduSchedule  (featured)  live + code
     Shaarawi     live + code
-    Todo         live + code
+    Linea        live + code (own repo: omar-tech1/Linea)
     Repo Finder  code
   To add a project: copy one whole <article class="project ..."> block, change
   the text, the links, and swap the screenshot in assets/.
@@ -41,6 +41,7 @@ PROJECTS
 SCREENSHOTS
   assets/shot-*.jpg were captured from the real sites (and from the Repo Finder
   code running locally). If you redesign a project, replace its screenshot.
+  assets/shot-linea.jpg is a real capture of the live Linea site (linea-eg.vercel.app).
 
 COLOURS AND FONTS
   Top of style.css, in :root. --lime is the accent colour, --bg is the black.
