@@ -342,31 +342,6 @@ body.loaded .line:nth-child(4) > span { transition-delay: 0.32s; }
     linear-gradient(270deg, rgba(5, 5, 6, 1) 0%, rgba(5, 5, 6, 0.8) 7%, rgba(5, 5, 6, 0) 22%);
 }
 
-/* the autograph: the same outlines as the intro signature, signed across the
-   bottom of the portrait in the accent lime, tilted like a pen stroke. It sits
-   in the lower third of the photo - clear of the face - and is absolutely
-   positioned so it never changes the hero's height at any width. */
-.photo-sign {
-  position: absolute;
-  right: 5%;
-  bottom: 5%;
-  z-index: 2;
-  display: block;
-  width: clamp(200px, 64vw, 340px);
-  height: auto;
-  color: var(--lime);
-  fill: currentColor;
-  opacity: 0.92;
-  transform: rotate(-7deg);
-  transform-origin: 100% 100%;
-  filter: drop-shadow(0 0 18px rgba(198, 255, 61, 0.22));
-  pointer-events: none;
-}
-
-/* on desktop the signature would run into the floating music button, so it
-   comes in off the right edge - still low, still in the photo */
-@media (min-width: 861px) {
-  .photo-sign { right: 13%; }
 }
 
 .scroll-cue {

@@ -21,8 +21,8 @@ const finePointer = window.matchMedia('(pointer: fine)').matches;
 
   const root = document.documentElement;
   const FILL_MS = 1440;   // the outlines fill and take colour here
-  const HOLD_MS = 1640;   // the wipe starts this long after the script starts
-  const CAP_MS = 1940;    // never start the reveal later than this
+  const HOLD_MS = 2540;   // the wipe starts this long after the script starts
+  const CAP_MS = 2840;    // never start the reveal later than this
   const OPEN_MS = 700;    // the diagonal wipe
 
   const start = performance.now();
