@@ -192,12 +192,25 @@ a { color: inherit; }
 
 /* the logo is the bare wordmark now - no accent dot */
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-family: var(--display);
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-decoration: none;
 }
+/* the OM mark, sized optically against the wordmark so the two read as one
+   lockup - the octagon is the tallest thing, the letters sit inside its height */
+.logo-mark {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 26px;
+}
+.logo-mark .lm-ink { stroke: currentColor; }
+.logo-mark .lm-accent { stroke: var(--lime); }
 
 .nav-links { display: flex; gap: 24px; }
 .nav-links a {
@@ -336,7 +349,7 @@ body.loaded .line:nth-child(4) > span { transition-delay: 0.32s; }
 .photo-sign {
   position: absolute;
   right: 5%;
-  bottom: 14%;
+  bottom: 5%;
   z-index: 2;
   display: block;
   width: clamp(200px, 64vw, 340px);
@@ -348,6 +361,12 @@ body.loaded .line:nth-child(4) > span { transition-delay: 0.32s; }
   transform-origin: 100% 100%;
   filter: drop-shadow(0 0 18px rgba(198, 255, 61, 0.22));
   pointer-events: none;
+}
+
+/* on desktop the signature would run into the floating music button, so it
+   comes in off the right edge - still low, still in the photo */
+@media (min-width: 861px) {
+  .photo-sign { right: 13%; }
 }
 
 .scroll-cue {
