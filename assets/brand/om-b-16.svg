@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="16" height="16" role="img" aria-label="OM">
+  <!-- simplified 16px cut of om-b: heavier frame, the M solid -->
+  <path d="M32 9 L68 9 L91 32 L91 68 L68 91 L32 91 L9 68 L9 32 Z" fill="none" stroke="#f4f4f4" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M26 82 L26 24 L36 24 L50 50 L64 24 L74 24 L74 82 L64 82 L64 46 L50 64 L36 46 L36 82 Z" fill="#c6ff3d"/>
+</svg>

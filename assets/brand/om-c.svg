@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400" role="img" aria-label="OM monogram">
+  <!-- 03 ONE GESTURE - A single unbroken polyline: the O flows straight into the M. Drawn, not constructed. -->
+  <g>
+    <path d="M42 18 L26 18 L14 30 L14 70 L26 82 L42 82 L42 18 L60 82 L78 18" fill="none" stroke="#f4f4f4" stroke-width="11" stroke-linecap="square" stroke-linejoin="round"/>
+    <path d="M78 18 L78 82" fill="none" stroke="#c6ff3d" stroke-width="11" stroke-linecap="square" stroke-linejoin="round"/>
+    </g>
+</svg>

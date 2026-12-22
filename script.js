@@ -8,36 +8,43 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 
 /* ---------------------------------------------------------
-   0. Intro loader: the "Omar Mohamed" signature writes itself,
-      then the overlay opens away and the page is behind it.
-      The signature, the overlay and the brush are all inline in
-      index.html so the overlay is painted before anything else;
-      this only starts the draw and runs the timing. Tap to skip.
+   0. Intro loader: the OM monogram's strokes draw first, the
+      "Omar Mohamed" signature writes in beside it, then the black
+      veil is cut away on a slant and the page is behind it.
+      The mark, the signature, the veil and the brush are all inline
+      in index.html so the overlay is painted before anything else;
+      this only runs the timing. Tap to skip.
    --------------------------------------------------------- */
 (() => {
   const intro = document.getElementById('intro');
   if (!intro) return;
 
   const root = document.documentElement;
-  const HOLD_MS = 1400;   // open this long after the script starts
-  const CAP_MS = 1650;    // never start the reveal later than this
-  const OPEN_MS = 640;    // the curtain split
+  const FILL_MS = 1440;   // the outlines fill and take colour here
+  const HOLD_MS = 1640;   // the wipe starts this long after the script starts
+  const CAP_MS = 1940;    // never start the reveal later than this
+  const OPEN_MS = 700;    // the diagonal wipe
 
   const start = performance.now();
   let opened = false;
   let openTimer = 0;
   let capTimer = 0;
+  let fillTimer = 0;
+
+  const fill = () => root.classList.add('sign-fill');
 
   const open = () => {
     if (opened) return;
     opened = true;
     clearTimeout(openTimer);
     clearTimeout(capTimer);
+    clearTimeout(fillTimer);
+    fill();
     intro.classList.add('is-open');
     setTimeout(() => {
       intro.remove();
-      root.classList.remove('sign-draw');
-    }, (reduceMotion ? 0 : OPEN_MS) + 80);
+      root.classList.remove('sign-draw', 'sign-fill');
+    }, (reduceMotion ? 0 : OPEN_MS) + 30);
   };
 
   const openWhenReady = () => {
@@ -52,18 +59,20 @@ const finePointer = window.matchMedia('(pointer: fine)').matches;
     opened = true;
     clearTimeout(openTimer);
     clearTimeout(capTimer);
+    clearTimeout(fillTimer);
     intro.classList.add('is-skip');
     setTimeout(() => intro.remove(), 220);
   });
 
   if (reduceMotion) {
-    // the signature is already drawn: no writing, and out at once
-    openTimer = setTimeout(open, 350);
+    // the mark and the signature are already drawn: no writing, and out at once
+    openTimer = setTimeout(open, 300);
     return;
   }
 
   // start the writing; the CSS animation does the rest, glyph by glyph
   root.classList.add('sign-draw');
+  fillTimer = setTimeout(fill, FILL_MS);
 
   if (document.readyState === 'complete') {
     openWhenReady();

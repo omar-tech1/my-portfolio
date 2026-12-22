@@ -23,7 +23,7 @@ from fontTools.pens.basePen import BasePen
 from fontTools.misc.bezierTools import calcQuadraticArcLength, calcCubicArcLength
 
 TEXT = "Omar Mohamed"
-WRITE_MS = 1200    # how long the whole name takes to write
+WRITE_MS = 1150    # how long the whole name takes to write
 TRACK = 1.0        # advance multiplier, to tighten or loosen the letters
 PEN_RATIO = 0.115  # brush width as a share of the em (bigger = reveals faster)
 PAD_RATIO = 0.02   # padding around the name, share of the em

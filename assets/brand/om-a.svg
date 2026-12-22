@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400" role="img" aria-label="OM monogram">
+  <!-- 01 SHARED STEM - Cut-corner O and zigzag M share one vertical stroke. Letterform-first, reads as two letters. -->
+  <g>
+    <path d="M25 9 L35 9 L51 25 L51 75 L35 91 L25 91 L9 75 L9 25 Z" fill="none" stroke="#f4f4f4" stroke-width="11" stroke-linecap="square" stroke-linejoin="round"/>
+    <path d="M51 91 L51 9 L70 74 L89 9" fill="none" stroke="#f4f4f4" stroke-width="11" stroke-linecap="square" stroke-linejoin="round"/>
+    <path d="M89 9 L89 91" fill="none" stroke="#c6ff3d" stroke-width="11" stroke-linecap="square" stroke-linejoin="round"/>
+    </g>
+</svg>

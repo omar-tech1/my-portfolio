@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400" role="img" aria-label="OM monogram">
+  <!-- 02 NESTED STAMP - Heavy cut-corner O as the frame, the M set inside it. Symbol-first, square lockup. -->
+  <g>
+    <path d="M32 9 L68 9 L91 32 L91 68 L68 91 L32 91 L9 68 L9 32 Z" fill="none" stroke="#f4f4f4" stroke-width="11" stroke-linecap="square" stroke-linejoin="round"/>
+    <path d="M31 70 L31 30 L50 58 L69 30 L69 70" fill="none" stroke="#c6ff3d" stroke-width="11" stroke-linecap="square" stroke-linejoin="round"/>
+    </g>
+</svg>
