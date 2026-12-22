@@ -47,7 +47,19 @@ COLOURS AND FONTS
   Top of style.css, in :root. --lime is the accent colour, --bg is the black.
   Headings use Roboto Condensed, body text uses Inter (loaded from Google Fonts).
 
+THE SIGNATURE
+  "Omar Mohamed" is written in the loader and again under the hero photo.
+  It is not a font on the page: it is one SVG of the real outlines, so nothing
+  is downloaded for it and it looks the same on every device.
+  To change the face: pip install fonttools, then run
+      python3 tools/signature.py YourScript-Regular.ttf
+  and paste the output over the block marked SIGNATURE in index.html. Both
+  places change together, because both use that one SVG.
+
 THE ANIMATIONS
+  0. The intro: the signature writes itself, the overlay then splits open and
+     the page is behind it. About 2 seconds, once per tab, tap to skip, and it
+     does not replay on a reload. With reduced motion the name is just there.
   1. Headline lines slide up behind a mask on load.
   2. Sections fade and rise as they scroll into view.
   3. The "Available for work" pill fades in after the hero and stays on screen.

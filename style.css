@@ -190,6 +190,7 @@ a { color: inherit; }
   gap: clamp(14px, 2vw, 26px);
 }
 
+/* the logo is the bare wordmark now - no accent dot */
 .logo {
   font-family: var(--display);
   font-size: 1.35rem;
@@ -197,7 +198,6 @@ a { color: inherit; }
   letter-spacing: 0.04em;
   text-decoration: none;
 }
-.logo span { color: var(--lime); }
 
 .nav-links { display: flex; gap: 24px; }
 .nav-links a {
@@ -327,6 +327,24 @@ body.loaded .line:nth-child(4) > span { transition-delay: 0.32s; }
     linear-gradient(90deg, var(--bg) 0%, rgba(5, 5, 6, 0.85) 16%, rgba(5, 5, 6, 0) 54%),
     linear-gradient(180deg, var(--bg) 0%, rgba(5, 5, 6, 0) 14%, rgba(5, 5, 6, 0) 72%, var(--bg) 100%),
     linear-gradient(270deg, rgba(5, 5, 6, 1) 0%, rgba(5, 5, 6, 0.8) 7%, rgba(5, 5, 6, 0) 22%);
+}
+
+/* the signature under the portrait: the same outlines as the intro word,
+   set quietly in the dark fade at the bottom of the photo so it never
+   changes the hero's height at any width */
+.photo-sign {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(14px, 3.6vw, 48px);
+  z-index: 2;
+  display: block;
+  width: clamp(165px, 36vw, 220px);
+  height: auto;
+  margin-inline: auto;
+  color: rgba(244, 244, 244, 0.62);
+  fill: currentColor;
+  pointer-events: none;
 }
 
 .scroll-cue {

@@ -8,10 +8,72 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 
 /* ---------------------------------------------------------
-   1. Intro: slide the headline up once the page is ready
+   0. Intro loader: the "Omar Mohamed" signature writes itself,
+      then the overlay opens away and the page is behind it.
+      The signature, the overlay and the brush are all inline in
+      index.html so the overlay is painted before anything else;
+      this only starts the draw and runs the timing. Tap to skip.
    --------------------------------------------------------- */
-window.addEventListener('load', () => document.body.classList.add('loaded'));
-setTimeout(() => document.body.classList.add('loaded'), 700); // fallback
+(() => {
+  const intro = document.getElementById('intro');
+  if (!intro) return;
+
+  const root = document.documentElement;
+  const HOLD_MS = 1400;   // open this long after the script starts
+  const CAP_MS = 1650;    // never start the reveal later than this
+  const OPEN_MS = 640;    // the curtain split
+
+  const start = performance.now();
+  let opened = false;
+  let openTimer = 0;
+  let capTimer = 0;
+
+  const open = () => {
+    if (opened) return;
+    opened = true;
+    clearTimeout(openTimer);
+    clearTimeout(capTimer);
+    intro.classList.add('is-open');
+    setTimeout(() => {
+      intro.remove();
+      root.classList.remove('sign-draw');
+    }, (reduceMotion ? 0 : OPEN_MS) + 80);
+  };
+
+  const openWhenReady = () => {
+    if (opened) return;
+    clearTimeout(openTimer);
+    openTimer = setTimeout(open, Math.max(0, HOLD_MS - (performance.now() - start)));
+  };
+
+  // tap or click anywhere on the overlay: straight out
+  intro.addEventListener('pointerdown', () => {
+    if (opened) return;
+    opened = true;
+    clearTimeout(openTimer);
+    clearTimeout(capTimer);
+    intro.classList.add('is-skip');
+    setTimeout(() => intro.remove(), 220);
+  });
+
+  if (reduceMotion) {
+    // the signature is already drawn: no writing, and out at once
+    openTimer = setTimeout(open, 350);
+    return;
+  }
+
+  // start the writing; the CSS animation does the rest, glyph by glyph
+  root.classList.add('sign-draw');
+
+  if (document.readyState === 'complete') {
+    openWhenReady();
+  } else {
+    // wait for the page to be loaded and painted behind the overlay, but never
+    // sit on it: the reveal starts at CAP_MS at the latest
+    window.addEventListener('load', openWhenReady, { once: true });
+    capTimer = setTimeout(open, CAP_MS);
+  }
+})();
 
 /* ---------------------------------------------------------
    2. Nav: blur after scrolling, hide when scrolling down
