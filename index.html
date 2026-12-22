@@ -58,7 +58,10 @@
       position: relative;
       z-index: 1;
       display: flex;
-      align-items: flex-end;
+      /* the name is centred on the mark's optical centre, not sat on its
+         baseline: Parisienne's swashes hang low, so a baseline lockup reads
+         as the name dropping below the octagon */
+      align-items: center;
       gap: clamp(8px, 2.2vw, 18px);
       transition: opacity 240ms ease-out, transform 620ms cubic-bezier(0.6, 0, 0.2, 1);
     }
@@ -97,6 +100,9 @@
       width: min(54vw, 330px);
       height: auto;
       fill: #f4f4f4;
+      /* optical: the script's ascenders and swash ride high, so the name sits
+         a touch above the geometric centre to read as centred on the octagon */
+      transform: translateY(calc(min(54vw, 330px) / 6.52 * -0.10));
     }
     /* until the draw starts — and with reduced motion, or no JS at all —
        the ink is simply there */
