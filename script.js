@@ -17,7 +17,7 @@ const finePointer = window.matchMedia('(pointer: fine)').matches;
    --------------------------------------------------------- */
 (() => {
   const intro = document.getElementById('intro');
-  if (!intro) return;
+  if (!intro) { document.body.classList.add('loaded'); return; }
 
   const root = document.documentElement;
   const FILL_MS = 1440;   // the outlines fill and take colour here
@@ -40,6 +40,7 @@ const finePointer = window.matchMedia('(pointer: fine)').matches;
     clearTimeout(capTimer);
     clearTimeout(fillTimer);
     fill();
+    document.body.classList.add('loaded');
     intro.classList.add('is-open');
     setTimeout(() => {
       intro.remove();
@@ -61,6 +62,7 @@ const finePointer = window.matchMedia('(pointer: fine)').matches;
     clearTimeout(capTimer);
     clearTimeout(fillTimer);
     intro.classList.add('is-skip');
+    document.body.classList.add('loaded');
     setTimeout(() => intro.remove(), 220);
   });
 
@@ -83,6 +85,9 @@ const finePointer = window.matchMedia('(pointer: fine)').matches;
     capTimer = setTimeout(open, CAP_MS);
   }
 })();
+
+// safety net: whatever happens to the intro, the hero must never stay hidden
+setTimeout(() => document.body.classList.add('loaded'), 3400);
 
 /* ---------------------------------------------------------
    2. Nav: blur after scrolling, hide when scrolling down
@@ -299,3 +304,200 @@ if (track && musicBtn) {
   track.addEventListener('play', () => setMusicState(true));
   track.addEventListener('pause', () => setMusicState(false));
 }
+
+/* ---------------------------------------------------------
+   8. Process: the lime path draws with the scroll, a comet rides
+      the path, each step arrives as the tip reaches it
+   --------------------------------------------------------- */
+(() => {
+  const proc = document.getElementById('process');
+  if (!proc) return;
+  const stage = proc.querySelector('.proc-stage');
+  const path = proc.querySelector('.proc-path');
+  const comet = proc.querySelector('.proc-comet');
+  const steps = Array.from(proc.querySelectorAll('.proc-step'));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = matchMedia('(min-width: 1101px)');
+  const len = path ? path.getTotalLength() : 0;
+
+  if (path) {
+    path.style.strokeDasharray = len + 'px';
+    path.style.strokeDashoffset = len + 'px';
+  }
+
+  if (reduce) {
+    proc.removeAttribute('data-anim');
+    steps.forEach((s) => s.setAttribute('data-on', ''));
+    if (path) path.style.strokeDashoffset = '0px';
+    if (comet) comet.style.display = 'none';
+    return;
+  }
+
+  proc.setAttribute('data-anim', '');
+
+  const paint = () => {
+    if (!wide.matches) {
+      steps.forEach((s) => s.setAttribute('data-on', ''));
+      return;
+    }
+    const r = stage.getBoundingClientRect();
+    let p = (window.innerHeight * 0.82 - r.top) / (r.height * 0.92);
+    p = Math.max(0, Math.min(1, p));
+    if (path) path.style.strokeDashoffset = len * (1 - p) + 'px';
+    if (path && comet) {
+      const pt = path.getPointAtLength(len * p);
+      comet.setAttribute('cx', pt.x.toFixed(1));
+      comet.setAttribute('cy', pt.y.toFixed(1));
+    }
+    let nearest = -1;
+    let best = 0.16;
+    steps.forEach((s, i) => {
+      const y = parseFloat(s.style.getPropertyValue('--y')) || 0;
+      const t = (y / 100) * 0.95;
+      if (p >= t) s.setAttribute('data-on', '');
+      else s.removeAttribute('data-on');
+      const d = Math.abs(p - t);
+      if (d < best) { best = d; nearest = i; }
+    });
+    steps.forEach((s, i) => {
+      if (i === nearest && p > 0.02) s.setAttribute('data-near', '');
+      else s.removeAttribute('data-near');
+    });
+  };
+
+  paint();
+  window.addEventListener('scroll', paint, { passive: true });
+  window.addEventListener('resize', paint);
+  if (wide.addEventListener) wide.addEventListener('change', paint);
+})();
+
+/* ---------------------------------------------------------
+   9. Language toggle: EN <-> AR, with dir and the Arabic face
+   --------------------------------------------------------- */
+(() => {
+  const btn = document.getElementById('langBtn');
+  if (!btn) return;
+  const root = document.documentElement;
+  const code = document.getElementById('langCode');
+  const nodes = Array.from(document.querySelectorAll('[data-i18n]'));
+  const en = new Map();
+  nodes.forEach((el) => en.set(el, el.innerHTML));
+
+  const AR = {
+    'nav.work': 'العمل',
+    'nav.services': 'الخدمات',
+    'nav.process': 'العملية',
+    'nav.about': 'عني',
+    'nav.contact': 'تواصل',
+
+    'hero.eyebrow': 'مرحبًا، أنا <strong>عمر محمد</strong>',
+    'hero.title': '<span class="line"><span>مطوّر</span></span><span class="line"><span>مواقع</span></span><span class="line"><span>أبني تطبيقات</span></span><span class="line dim"><span>ويب.</span></span>',
+    'hero.sub': 'أبني واجهات متجاوبة بـ HTML، CSS، JavaScript، وأتعمّق حاليًا في React. مقيم في أسيوط، مصر — ومعظم ما تراه أدناه عمل حقيقي يعمل على الإنترنت.',
+    'hero.cta1': 'شاهد أعمالي <span class="arr">←</span>',
+    'hero.cta2': 'كل المستودعات',
+    'hero.email': 'البريد ↗',
+    'hero.wa': 'واتساب ↗',
+
+    'stat.repos': 'مستودع عام',
+    'stat.repos.sub': 'كلها على GitHub',
+    'stat.live': 'موقع منشور',
+    'stat.live.sub': 'يعمل ويمكن فتحه الآن',
+    'stat.since': 'أبني منذ',
+    'stat.since.sub': 'أول مستودع، فبراير 2024',
+
+    'work.title': 'أعمال مختارة',
+    'work.edu.name': 'إيدو شيدول',
+    'work.edu.sub': 'جدول جامعي، عربي من اليمين لليسار',
+    'work.sha.name': 'ملعب الشرعاوي',
+    'work.sha.sub': 'حجز ملعب، TypeScript',
+    'work.lin.name': 'لينيا',
+    'work.lin.sub': 'كتالوج أثاث، من اليمين لليسار',
+    'work.repo.name': 'باحث المستودعات',
+    'work.repo.sub': 'بحث GitHub بحالات حقيقية',
+    'work.more': 'أربعة وثلاثون مستودعًا آخر، من صفحات هبوط إلى تجارب صغيرة.',
+    'work.moreBtn': 'افتح GitHub <span class="arr">↗</span>',
+
+    'services.title': 'ما أستطيع<br />أن أفعله من أجلك',
+    'services.sub': 'نظرة سريعة على نوع العمل الذي أقبله الآن.',
+    'svc1.title': 'تطوير الواجهات',
+    'svc1.body': 'تحويل تصميم أو فكرة إلى صفحة تعمل فعليًا: HTML دلالي، CSS حديث، وجافاسكربت تتصرف كما يجب.',
+    'svc2.title': 'تصميم متجاوب وواجهات عربية',
+    'svc2.body': 'مواقع تصمد من شاشة ٣٢٠ بكسل حتى الشاشة العريضة، وتُقرأ بشكل صحيح من اليمين إلى اليسار.',
+    'svc3.title': 'واجهات React',
+    'svc3.body': 'مكوّنات وإدارة حالة وتطبيقات صغيرة. أعمل على هذا الآن — لوحة إيدو شيدول هي أول تطبيق حقيقي.',
+    'svc4.title': 'إصلاح وتحسين',
+    'svc4.body': 'لديك موقع إحساسه غير مظبوط؟ المسافات، نقاط الانكسار على الموبايل، حالات التحميل، أخطاء صغيرة — أحب هذا النوع من العمل.',
+
+    'proc.eyebrow': '<strong>العملية</strong>',
+    'proc.title': 'أربع خطوات،<br />من الفكرة إلى الإطلاق.',
+    'proc.lede': 'سعر ثابت ورابط تجريبي تفتحه على هاتفك. لا يبدأ شيء قبل موافقتك.',
+    'proc.cta': 'ابدأ بموجز المشروع <span class="arr">←</span>',
+    'proc.s1.title': 'الموجز',
+    'proc.s1.desc': 'مكالمة ٢٠ دقيقة أو رسالة صوتية. الصفحات، الموعد النهائي، وموقع واحد يعجبك.',
+    'proc.s2.title': 'النطاق والسعر',
+    'proc.s2.desc': 'صفحة واحدة، رقم ثابت واحد، مكتوب قبل أن يُبنى أي شيء.',
+    'proc.s3.title': 'التنفيذ',
+    'proc.s3.desc': 'رابط تجريبي من اليوم الثالث، يُحدَّث كل بضعة أيام، على هاتفك أنت.',
+    'proc.s4.title': 'الإطلاق',
+    'proc.s4.desc': 'أنشره، وأسلّمك المستودع، وأصلح أي عطل خلال أربعة عشر يومًا.',
+
+    'about.lead': 'أحب اللحظة التي يتحوّل فيها تصميم فوضوي إلى شيء <em>يعمل ببساطة</em> — على اللابتوب، على الهاتف، وبالعربية.',
+    'about.body': 'بدأت بقوالب HTML، CSS في ٢٠٢٤ واستمريت من هناك. الآن أبني صفحات كاملة وتطبيقات صغيرة: جداول، لوحات تحكم، مسارات حجز، وتنسيقات طباعة. أهتم بالتفاصيل التي لا تُلاحَظ إلا عند غيابها — المسافات، حالات التحميل، وما يحدث على شاشة صغيرة. وحاليًا أتعلّم React بجدية.',
+    'chip.responsive': 'تصميم متجاوب',
+    'chip.rtl': 'واجهات عربية RTL',
+    'chip.react': 'React <span class="chip-note">أتعلمها</span>',
+    'chip.ts': 'TypeScript <span class="chip-note">أساسيات</span>',
+    'about.note': 'متاح للعمل الحر ولوظائف الواجهات المبتدئة. عن بُعد أو في أسيوط.',
+
+    'contact.eyebrow': 'تواصل',
+    'contact.title': 'لديك مشروع؟<br /><span class="dim">لنبنِه.</span>',
+    'contact.wa': 'واتساب',
+    'contact.sub': 'أو تجدني على <a href="https://github.com/omar-tech1" target="_blank" rel="noopener">GitHub</a>.',
+
+    'footer.copy': '© 2026 عمر محمد',
+    'footer.tag': 'مطوّر مواقع ·',
+    'music.label': 'تشغيل الموسيقى',
+    'pill.work': 'متاح للعمل',
+    'hero.scroll': 'انزل',
+    'work.seeAll': 'شاهد الكل <span>←</span>',
+    'mq.html': 'HTML',
+    'mq.css': 'CSS',
+    'mq.js': 'JavaScript',
+    'mq.react': 'React',
+    'mq.responsive': 'تصميم متجاوب',
+    'mq.rtl': 'واجهات عربية',
+    'mq.git': 'Git، GitHub'
+  };
+
+  // Latin runs inside Arabic get isolated so the waw never glues to them
+  const isoText = (t) => t
+    .replace(/\u0648(?=[A-Za-z])/g, '\u0648 ')
+    .replace(/[A-Za-z][A-Za-z0-9+#.\/'&\u2019-]*(?:[ ][A-Za-z0-9+#.\/'&\u2019-]+)*/g, '<bdi dir="ltr">$&</bdi>')
+    .replace(/<bdi dir="ltr">([^<]*?)([.,:;!?]+)<\/bdi>/g, '<bdi dir="ltr">$1</bdi>$2');
+  const iso = (html) => html.split(/(<[^>]+>)/).map((part) => (part.charAt(0) === '<' ? part : isoText(part))).join('');
+
+  const apply = (lang) => {
+    const ar = lang === 'ar';
+    root.lang = ar ? 'ar' : 'en';
+    root.dir = ar ? 'rtl' : 'ltr';
+    nodes.forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (ar && AR[key]) el.innerHTML = iso(AR[key]);
+      else if (!ar && en.has(el)) el.innerHTML = en.get(el);
+    });
+    document.title = ar ? 'عمر محمد — مطوّر واجهات أمامية' : 'Omar Mohamed — Frontend Developer';
+    const md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', ar
+      ? 'مطوّر واجهات أمامية مقيم في أسيوط، مصر. HTML، CSS، JavaScript، React.'
+      : 'Frontend developer based in Assiut, Egypt. HTML, CSS, JavaScript and React.');
+    if (code) code.textContent = ar ? 'EN' : 'ع';
+    btn.setAttribute('aria-pressed', ar ? 'true' : 'false');
+    btn.setAttribute('aria-label', ar ? 'Switch to English' : 'Switch to Arabic');
+    try { localStorage.setItem('omar-lang', lang); } catch (e) {}
+  };
+
+  btn.addEventListener('click', () => apply(root.lang === 'ar' ? 'en' : 'ar'));
+  let saved = null;
+  try { saved = localStorage.getItem('omar-lang'); } catch (e) {}
+  if (saved === 'ar') apply('ar');
+})();

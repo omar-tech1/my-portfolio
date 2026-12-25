@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Inter:wght@400;500;600&family=Cairo:wght@400;600;700&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet" />
 
   <meta name="theme-color" content="#050506" />
 
@@ -254,7 +254,7 @@
     <!-- EDIT: assets/avatar.jpg is a tight face crop of your photo -->
     <img src="assets/avatar.jpg" alt="" />
     <span class="pill-dot"></span>
-    <span>Available for work</span>
+    <span data-i18n="pill.work">Available for work</span>
   </a>
 
   <!-- ============ NAV ============ -->
@@ -264,20 +264,29 @@
         <path class="lm-ink" d="M32 9 L68 9 L91 32 L91 68 L68 91 L32 91 L9 68 L9 32 Z" fill="none" stroke-width="11" stroke-linejoin="round" />
         <path class="lm-accent" d="M31 70 L31 30 L50 58 L69 30 L69 70" fill="none" stroke-width="11" stroke-linejoin="round" stroke-linecap="square" />
       </svg>
-      <span>OMAR</span>
+      <span><bdi dir="ltr">OMAR</bdi></span>
     </a>
 
     <!-- nav bar: transparent with an 8px blur, links right - like the reference -->
     <div class="nav-bar">
       <nav class="nav-links">
-        <a href="#work">Work</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#process" data-i18n="nav.process">Process</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
 
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to Arabic" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9Z" />
+        </svg>
+        <span class="lang-code" id="langCode">ع</span>
+      </button>
+
       <a class="btn btn-lime btn-sm" href="https://github.com/omar-tech1" target="_blank" rel="noopener">
-        GitHub <span class="arr">↗</span>
+        <bdi dir="ltr">GitHub</bdi> <span class="arr">↗</span>
       </a>
     </div>
   </header>
@@ -288,32 +297,32 @@
     <section class="hero">
       <div class="wrap">
         <div class="hero-text">
-          <p class="eyebrow">Hi, I'm <strong>Omar Mohamed</strong></p>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Hi, I'm <strong>Omar Mohamed</strong></p>
 
           <!-- EDIT: your headline, one short line each. Keep it under ~10 characters per line. -->
-          <h1 class="hero-title">
+          <h1 class="hero-title" data-i18n="hero.title">
             <span class="line"><span>FRONTEND</span></span>
             <span class="line"><span>DEVELOPER</span></span>
             <span class="line"><span>BUILDING</span></span>
             <span class="line dim"><span>WEB APPS.</span></span>
           </h1>
 
-          <p class="hero-sub">
+          <p class="hero-sub" data-i18n="hero.sub">
             I build responsive interfaces with HTML, CSS and JavaScript, and I'm
             going deeper into React. Based in Assiut, Egypt — most of what you see
             below is real work, live on the internet.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-lime magnetic" href="#work">See my work <span class="arr">→</span></a>
-            <a class="btn btn-ghost magnetic" href="https://github.com/omar-tech1" target="_blank" rel="noopener">All repositories</a>
+            <a class="btn btn-lime magnetic" href="#work" data-i18n="hero.cta1">See my work <span class="arr">→</span></a>
+            <a class="btn btn-ghost magnetic" href="https://github.com/omar-tech1" target="_blank" rel="noopener" data-i18n="hero.cta2">All repositories</a>
           </div>
 
           <!-- EDIT: your links -->
           <ul class="socials">
-            <li><a href="https://github.com/omar-tech1" target="_blank" rel="noopener">GitHub ↗</a></li>
-            <li><a href="mailto:codemarvei11@gmail.com">Email ↗</a></li>
-            <li><a href="https://wa.me/201284717220" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+            <li><a href="https://github.com/omar-tech1" target="_blank" rel="noopener"><bdi dir="ltr">GitHub</bdi> ↗</a></li>
+            <li><a href="mailto:codemarvei11@gmail.com" data-i18n="hero.email">Email ↗</a></li>
+            <li><a href="https://wa.me/201284717220" target="_blank" rel="noopener" data-i18n="hero.wa">WhatsApp ↗</a></li>
           </ul>
         </div>
 
@@ -325,7 +334,7 @@
 
       <div class="scroll-cue">
         <span></span>
-        Scroll
+        <i data-i18n="hero.scroll" style="font-style:normal">Scroll</i>
       </div>
     </section>
 
@@ -333,14 +342,14 @@
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-group">
-          <span>HTML</span><i></i><span>CSS</span><i></i><span>JAVASCRIPT</span><i></i>
-          <span class="hot">REACT</span><i></i><span>RESPONSIVE LAYOUTS</span><i></i>
-          <span>ARABIC RTL</span><i></i><span>GIT &amp; GITHUB</span><i></i>
+          <span data-i18n="mq.html">HTML</span><i></i><span data-i18n="mq.css">CSS</span><i></i><span data-i18n="mq.js">JAVASCRIPT</span><i></i>
+          <span data-i18n="mq.react" class="hot">REACT</span><i></i><span data-i18n="mq.responsive">RESPONSIVE LAYOUTS</span><i></i>
+          <span data-i18n="mq.rtl">ARABIC RTL</span><i></i><span data-i18n="mq.git">GIT &amp; GITHUB</span><i></i>
         </div>
         <div class="marquee-group">
-          <span>HTML</span><i></i><span>CSS</span><i></i><span>JAVASCRIPT</span><i></i>
-          <span class="hot">REACT</span><i></i><span>RESPONSIVE LAYOUTS</span><i></i>
-          <span>ARABIC RTL</span><i></i><span>GIT &amp; GITHUB</span><i></i>
+          <span data-i18n="mq.html">HTML</span><i></i><span data-i18n="mq.css">CSS</span><i></i><span data-i18n="mq.js">JAVASCRIPT</span><i></i>
+          <span data-i18n="mq.react" class="hot">REACT</span><i></i><span data-i18n="mq.responsive">RESPONSIVE LAYOUTS</span><i></i>
+          <span data-i18n="mq.rtl">ARABIC RTL</span><i></i><span data-i18n="mq.git">GIT &amp; GITHUB</span><i></i>
         </div>
       </div>
     </div>
@@ -350,18 +359,18 @@
       <div class="stats">
         <div class="stat reveal">
           <div class="stat-num"><span data-count="38">0</span></div>
-          <div class="stat-label">Public repositories</div>
-          <div class="stat-sub">All of them on GitHub</div>
+          <div class="stat-label" data-i18n="stat.repos">Public repositories</div>
+          <div class="stat-sub" data-i18n="stat.repos.sub">All of them on GitHub</div>
         </div>
         <div class="stat reveal" data-delay="90">
           <div class="stat-num"><span data-count="3">0</span></div>
-          <div class="stat-label">Live sites</div>
-          <div class="stat-sub">Deployed and clickable</div>
+          <div class="stat-label" data-i18n="stat.live">Live sites</div>
+          <div class="stat-sub" data-i18n="stat.live.sub">Deployed and clickable</div>
         </div>
         <div class="stat reveal" data-delay="180">
           <div class="stat-num"><span data-count="2024">0</span></div>
-          <div class="stat-label">Building since</div>
-          <div class="stat-sub">First repo, February 2024</div>
+          <div class="stat-label" data-i18n="stat.since">Building since</div>
+          <div class="stat-sub" data-i18n="stat.since.sub">First repo, February 2024</div>
         </div>
       </div>
     </section>
@@ -370,105 +379,101 @@
     <section class="section" id="work">
       <div class="wrap">
         <div class="section-head reveal">
-          <h2 class="h2">Selected work</h2>
+          <h2 class="h2" data-i18n="work.title">Selected work</h2>
           <a class="link-arrow" href="https://github.com/omar-tech1?tab=repositories" target="_blank" rel="noopener">
-            See them all <span>→</span>
+            <span data-i18n="work.seeAll">See them all <span>→</span></span>
           </a>
         </div>
 
-        <!-- Project 01 -->
-        <article class="project reveal">
-          <a class="project-media" href="https://omar-tech1.github.io/EduSchedule/" target="_blank" rel="noopener">
-            <span class="badge">Featured</span>
-            <span class="project-arrow">↗</span>
-            <span class="shot-frame"><img src="assets/shot-eduschedule.jpg" alt="EduSchedule homepage" loading="lazy" /></span>
-          </a>
-          <div class="project-text">
-            <h3>EduSchedule</h3>
-            <p>
-              A university timetable site for the Faculty of Specific Education:
-              department and year schedules, a one-page print layout, and an admin
-              dashboard for setting everything up. Arabic-first and right-to-left.
-            </p>
-            <ul class="tags"><li>React</li><li>CSS</li><li>RTL</li><li>GitHub Pages</li></ul>
-            <div class="links">
-              <a href="https://omar-tech1.github.io/EduSchedule/" target="_blank" rel="noopener">Live site ↗</a>
-              <a href="https://github.com/omar-tech1/EduSchedule" target="_blank" rel="noopener">Code ↗</a>
-            </div>
-          </div>
-          <span class="project-index">01</span>
-        </article>
+        <ul class="work-grid">
+          <li class="work-item reveal">
+            <a class="fc" href="https://omar-tech1.github.io/EduSchedule/" target="_blank" rel="noopener" aria-label="EduSchedule — open the live site">
+              <div class="fc-plate">
+                <span class="fc-back" aria-hidden="true"></span>
+                <span class="fc-shadow" aria-hidden="true"></span>
+                <span class="fc-file fc-file-l" aria-hidden="true"><img src="assets/shot-eduschedule.jpg" alt="" loading="lazy" /></span>
+                <span class="fc-file fc-file-c" aria-hidden="true"><img src="assets/shot-eduschedule.jpg" alt="" loading="lazy" /></span>
+                <span class="fc-file fc-file-r" aria-hidden="true"><img src="assets/shot-eduschedule.jpg" alt="" loading="lazy" /></span>
+                <div class="fc-panel">
+                  <svg class="fc-outline fc-outline-wide" viewBox="0 0 720 440" preserveAspectRatio="none" aria-hidden="true"><path d="M0,44 C0,20 20,0 44,0 L340,0 C372,0 386,12 402,32 C418,53 432,65 464,65 L676,65 C700,65 720,85 720,109 L720,396 C720,420 700,440 676,440 L44,440 C20,440 0,420 0,396 Z"></path></svg>
+                  <div class="fc-info">
+                    <p class="fc-name" data-i18n="work.edu.name">EduSchedule</p>
+                    <p class="fc-sub" data-i18n="work.edu.sub">University timetable, Arabic RTL</p>
+                  </div>
+                  <p class="fc-badge"><bdi dir="ltr">React · RTL</bdi></p>
+                  <span class="fc-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+                </div>
+              </div>
+            </a>
+          </li>
 
-        <!-- Project 02 -->
-        <article class="project flip reveal">
-          <a class="project-media" href="https://shaarawi-web.vercel.app" target="_blank" rel="noopener">
-            <span class="project-arrow">↗</span>
-            <span class="shot-frame"><img src="assets/shot-shaarawi.jpg" alt="Shaarawi pitch booking page" loading="lazy" /></span>
-          </a>
-          <div class="project-text">
-            <h3>Shaarawi Pitch</h3>
-            <p>
-              A booking site for a football pitch, written in TypeScript and live on
-              Vercel. Fully Arabic, right-to-left, built around a simple booking flow.
-            </p>
-            <ul class="tags"><li>TypeScript</li><li>RTL</li><li>Vercel</li></ul>
-            <div class="links">
-              <a href="https://shaarawi-web.vercel.app" target="_blank" rel="noopener">Live site ↗</a>
-              <a href="https://github.com/omar-tech1/shaarawi-websitee" target="_blank" rel="noopener">Code ↗</a>
-            </div>
-          </div>
-          <span class="project-index">02</span>
-        </article>
+          <li class="work-item reveal">
+            <a class="fc" href="https://shaarawi-web.vercel.app" target="_blank" rel="noopener" aria-label="Shaarawi Pitch — open the live site">
+              <div class="fc-plate">
+                <span class="fc-back" aria-hidden="true"></span>
+                <span class="fc-shadow" aria-hidden="true"></span>
+                <span class="fc-file fc-file-l" aria-hidden="true"><img src="assets/shot-shaarawi.jpg" alt="" loading="lazy" /></span>
+                <span class="fc-file fc-file-c" aria-hidden="true"><img src="assets/shot-shaarawi.jpg" alt="" loading="lazy" /></span>
+                <span class="fc-file fc-file-r" aria-hidden="true"><img src="assets/shot-shaarawi.jpg" alt="" loading="lazy" /></span>
+                <div class="fc-panel">
+                  <svg class="fc-outline fc-outline-wide" viewBox="0 0 720 440" preserveAspectRatio="none" aria-hidden="true"><path d="M0,44 C0,20 20,0 44,0 L340,0 C372,0 386,12 402,32 C418,53 432,65 464,65 L676,65 C700,65 720,85 720,109 L720,396 C720,420 700,440 676,440 L44,440 C20,440 0,420 0,396 Z"></path></svg>
+                  <div class="fc-info">
+                    <p class="fc-name" data-i18n="work.sha.name">Shaarawi Pitch</p>
+                    <p class="fc-sub" data-i18n="work.sha.sub">Pitch booking, TypeScript</p>
+                  </div>
+                  <p class="fc-badge"><bdi dir="ltr">TypeScript · Vercel</bdi></p>
+                  <span class="fc-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+                </div>
+              </div>
+            </a>
+          </li>
 
-        <!-- Project 03 -->
-        <!-- LINEA-SHOT: final screenshot of the Linea site goes here, saved as assets/shot-linea.jpg
-             (same 1200x800-ish crop as the other shot-*.jpg files). The file in the repo right now is
-             a placeholder; swap it before this goes live. -->
-        <article class="project reveal">
-          <a class="project-media" href="https://linea-eg.vercel.app/linea/" target="_blank" rel="noopener">
-            <span class="project-arrow">↗</span>
-            <span class="shot-frame"><img src="assets/shot-linea.jpg" alt="Linea furniture store catalog page" loading="lazy" /></span>
-          </a>
-          <div class="project-text">
-            <h3>Linea</h3>
-            <p>
-              A furniture store built as one self-contained page: eight pieces in a
-              searchable catalog, and a configurator where upholstery colour and size
-              change the piece and the price as you pick. Cart, favourites, and a
-              view-in-room preview that sets the piece on a photographed floor.
-            </p>
-            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive</li></ul>
-            <div class="links">
-              <a href="https://linea-eg.vercel.app/linea/" target="_blank" rel="noopener">Live site ↗</a>
-              <a href="https://github.com/omar-tech1/Linea" target="_blank" rel="noopener">Code ↗</a>
-            </div>
-          </div>
-          <span class="project-index">03</span>
-        </article>
+          <li class="work-item reveal">
+            <a class="fc" href="https://linea-eg.vercel.app/linea/" target="_blank" rel="noopener" aria-label="Linea — open the live site">
+              <div class="fc-plate">
+                <span class="fc-back" aria-hidden="true"></span>
+                <span class="fc-shadow" aria-hidden="true"></span>
+                <span class="fc-file fc-file-l" aria-hidden="true"><img src="assets/shot-linea.jpg" alt="" loading="lazy" /></span>
+                <span class="fc-file fc-file-c" aria-hidden="true"><img src="assets/shot-linea.jpg" alt="" loading="lazy" /></span>
+                <span class="fc-file fc-file-r" aria-hidden="true"><img src="assets/shot-linea.jpg" alt="" loading="lazy" /></span>
+                <div class="fc-panel">
+                  <svg class="fc-outline fc-outline-wide" viewBox="0 0 720 440" preserveAspectRatio="none" aria-hidden="true"><path d="M0,44 C0,20 20,0 44,0 L340,0 C372,0 386,12 402,32 C418,53 432,65 464,65 L676,65 C700,65 720,85 720,109 L720,396 C720,420 700,440 676,440 L44,440 C20,440 0,420 0,396 Z"></path></svg>
+                  <div class="fc-info">
+                    <p class="fc-name" data-i18n="work.lin.name">Linea</p>
+                    <p class="fc-sub" data-i18n="work.lin.sub">Furniture catalog, right-to-left</p>
+                  </div>
+                  <p class="fc-badge"><bdi dir="ltr">HTML · CSS</bdi></p>
+                  <span class="fc-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+                </div>
+              </div>
+            </a>
+          </li>
 
-        <!-- Project 04 -->
-        <article class="project flip reveal">
-          <a class="project-media" href="https://github.com/omar-tech1/REPO-FINDER" target="_blank" rel="noopener">
-            <span class="project-arrow">↗</span>
-            <span class="shot-frame"><img src="assets/shot-repofinder.jpg" alt="Repo Finder search results" loading="lazy" /></span>
-          </a>
-          <div class="project-text">
-            <h3>Repo Finder</h3>
-            <p>
-              Searches GitHub users and organisations through the public API and shows
-              the results as cards, with loading and empty states.
-            </p>
-            <ul class="tags"><li>JavaScript</li><li>Fetch API</li><li>CSS</li></ul>
-            <div class="links">
-              <a href="https://github.com/omar-tech1/REPO-FINDER" target="_blank" rel="noopener">Code ↗</a>
-            </div>
-          </div>
-          <span class="project-index">04</span>
-        </article>
+          <li class="work-item reveal">
+            <a class="fc" href="https://github.com/omar-tech1/REPO-FINDER" target="_blank" rel="noopener" aria-label="Repo Finder — open the repository">
+              <div class="fc-plate">
+                <span class="fc-back" aria-hidden="true"></span>
+                <span class="fc-shadow" aria-hidden="true"></span>
+                <span class="fc-file fc-file-l" aria-hidden="true"><img src="assets/shot-repofinder.jpg" alt="" loading="lazy" /></span>
+                <span class="fc-file fc-file-c" aria-hidden="true"><img src="assets/shot-repofinder.jpg" alt="" loading="lazy" /></span>
+                <span class="fc-file fc-file-r" aria-hidden="true"><img src="assets/shot-repofinder.jpg" alt="" loading="lazy" /></span>
+                <div class="fc-panel">
+                  <svg class="fc-outline fc-outline-wide" viewBox="0 0 720 440" preserveAspectRatio="none" aria-hidden="true"><path d="M0,44 C0,20 20,0 44,0 L340,0 C372,0 386,12 402,32 C418,53 432,65 464,65 L676,65 C700,65 720,85 720,109 L720,396 C720,420 700,440 676,440 L44,440 C20,440 0,420 0,396 Z"></path></svg>
+                  <div class="fc-info">
+                    <p class="fc-name" data-i18n="work.repo.name">Repo Finder</p>
+                    <p class="fc-sub" data-i18n="work.repo.sub">GitHub search with real states</p>
+                  </div>
+                  <p class="fc-badge"><bdi dir="ltr">JavaScript · Fetch API</bdi></p>
+                  <span class="fc-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+                </div>
+              </div>
+            </a>
+          </li>
+        </ul>
 
         <div class="more reveal">
-          <p>Thirty-four more repositories, from landing pages to small experiments.</p>
-          <a class="btn btn-ghost magnetic" href="https://github.com/omar-tech1?tab=repositories" target="_blank" rel="noopener">Open GitHub <span class="arr">↗</span></a>
+          <p data-i18n="work.more">Thirty-four more repositories, from landing pages to small experiments.</p>
+          <a class="btn btn-ghost magnetic" href="https://github.com/omar-tech1?tab=repositories" target="_blank" rel="noopener" data-i18n="work.moreBtn">Open GitHub <span class="arr">↗</span></a>
         </div>
       </div>
     </section>
@@ -477,60 +482,155 @@
     <section class="section" id="services">
       <div class="wrap services-grid">
         <div class="reveal">
-          <h2 class="h2">What I can<br />do for you</h2>
-          <p class="services-sub">A quick look at the work I take on right now.</p>
+          <h2 class="h2" data-i18n="services.title">What I can<br />do for you</h2>
+          <p class="services-sub" data-i18n="services.sub">A quick look at the work I take on right now.</p>
         </div>
 
         <div class="accordion reveal" data-delay="100">
           <div class="acc-item open">
             <button class="acc-head" type="button">
               <span class="acc-num">1.</span>
-              <span class="acc-title">Frontend development</span>
+              <span class="acc-title" data-i18n="svc1.title">Frontend development</span>
               <span class="chev">⌄</span>
             </button>
-            <div class="acc-body"><p>Turning a design or an idea into a working page: semantic HTML, modern CSS, and JavaScript that behaves.</p></div>
+            <div class="acc-body"><p data-i18n="svc1.body">Turning a design or an idea into a working page: semantic HTML, modern CSS, and JavaScript that behaves.</p></div>
           </div>
 
           <div class="acc-item">
             <button class="acc-head" type="button">
               <span class="acc-num">2.</span>
-              <span class="acc-title">Responsive &amp; Arabic layouts</span>
+              <span class="acc-title" data-i18n="svc2.title">Responsive &amp; Arabic layouts</span>
               <span class="chev">⌄</span>
             </button>
-            <div class="acc-body"><p>Sites that hold up from a 320px phone to a wide screen, and that read correctly right-to-left.</p></div>
+            <div class="acc-body"><p data-i18n="svc2.body">Sites that hold up from a 320px phone to a wide screen, and that read correctly right-to-left.</p></div>
           </div>
 
           <div class="acc-item">
             <button class="acc-head" type="button">
               <span class="acc-num">3.</span>
-              <span class="acc-title">React interfaces</span>
+              <span class="acc-title" data-i18n="svc3.title">React interfaces</span>
               <span class="chev">⌄</span>
             </button>
-            <div class="acc-body"><p>Components, state and small apps. I'm building this up now — the EduSchedule dashboard is the first real one.</p></div>
+            <div class="acc-body"><p data-i18n="svc3.body">Components, state and small apps. I'm building this up now — the EduSchedule dashboard is the first real one.</p></div>
           </div>
 
           <div class="acc-item">
             <button class="acc-head" type="button">
               <span class="acc-num">4.</span>
-              <span class="acc-title">Fixing &amp; polishing</span>
+              <span class="acc-title" data-i18n="svc4.title">Fixing &amp; polishing</span>
               <span class="chev">⌄</span>
             </button>
-            <div class="acc-body"><p>Already have a site that feels off? Spacing, mobile breakpoints, loading states, small bugs — I like those jobs.</p></div>
+            <div class="acc-body"><p data-i18n="svc4.body">Already have a site that feels off? Spacing, mobile breakpoints, loading states, small bugs — I like those jobs.</p></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============ ABOUT ============ -->
-    <section class="section" id="about">
+        <!-- ============ PROCESS ============ -->
+    <section class="section proc" id="process" aria-labelledby="process-title">
+      <div class="proc-stage">
+        <div class="proc-head">
+          <div class="reveal">
+            <p class="eyebrow" data-i18n="proc.eyebrow"><strong>PROCESS</strong></p>
+            <h2 class="h2 proc-h2" id="process-title" data-i18n="proc.title">Four steps,<br />from brief to launch.</h2>
+            <p class="proc-lede" data-i18n="proc.lede">A fixed price and a staging link you can open on your phone. Nothing starts before you say yes.</p>
+            <a class="btn btn-lime proc-cta" href="#contact" data-i18n="proc.cta">Start with a brief <span class="arr">→</span></a>
+          </div>
+        </div>
+
+        <svg class="proc-static" viewBox="0 0 1440 1180" preserveAspectRatio="none" aria-hidden="true">
+          <path class="proc-path" d="M720 0 C720 150 1094 130 1094 283 C1094 400 389 430 389 555 C389 690 1037 700 1037 826 C1037 940 461 950 461 1062 C461 1120 720 1130 720 1180"></path>
+          <circle class="proc-comet" cx="0" cy="0" r="8"></circle>
+        </svg>
+
+        <ol class="proc-list">
+          <li class="proc-step" data-side="right" style="--x:76%;--y:24%">
+            <span class="proc-ic" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <circle class="pi-glow" cx="60" cy="52" r="38" fill="#C6FF3D" opacity="0"></circle>
+                <g class="pi-rays" stroke="#C6FF3D" stroke-width="4" stroke-linecap="round"><path d="M60 8v9M22 22l7 7M98 22l-7 7M8 54h9M103 54h9"></path></g>
+                <path d="M30 30h60a10 10 0 0 1 10 10v32a10 10 0 0 1-10 10H60L44 96V82H30a10 10 0 0 1-10-10V40a10 10 0 0 1 10-10Z" fill="#F4F4F4" stroke="#080808" stroke-width="2.4" stroke-linejoin="round"></path>
+                <circle cx="44" cy="56" r="4" fill="#080808"></circle><circle cx="60" cy="56" r="4" fill="#080808"></circle><circle cx="76" cy="56" r="4" fill="#080808"></circle>
+                <g class="pi-cursor"><path d="M76 76l18 7-7 3-3 7-8-17Z" fill="#C6FF3D" stroke="#080808" stroke-width="2" stroke-linejoin="round"></path></g>
+                <g class="pi-click"><path d="M74 84l3 3M86 82l-1 4M68 92h4" stroke="#C6FF3D" stroke-width="2.5" stroke-linecap="round"></path></g>
+              </svg>
+            </span>
+            <span class="proc-txt">
+              <span class="proc-num" data-i18n="proc.s1.num">01</span>
+              <h3 class="proc-title" data-i18n="proc.s1.title">Brief</h3>
+              <p class="proc-desc" data-i18n="proc.s1.desc">A 20-minute call, or a voice note. The pages, the deadline, one site you like.</p>
+            </span>
+          </li>
+
+          <li class="proc-step" data-side="left" style="--x:27%;--y:47%">
+            <span class="proc-ic" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <g class="pi-swing">
+                  <rect x="34" y="12" width="52" height="74" rx="6" fill="#F4F4F4" stroke="#080808" stroke-width="2.4"></rect>
+                  <path class="pi-line" d="M44 30h32" stroke="#080808" stroke-width="3" stroke-linecap="round"></path>
+                  <path class="pi-line pi-line-2" d="M44 42h32" stroke="#080808" stroke-width="3" stroke-linecap="round"></path>
+                  <path d="M44 54h18" stroke="#080808" stroke-width="3" stroke-linecap="round"></path>
+                  <g class="pi-pop"><rect x="42" y="64" width="36" height="14" rx="3" fill="#C6FF3D" stroke="#080808" stroke-width="2.2"></rect></g>
+                </g>
+                <path class="pi-flash" d="M60 84l4 6 4-6" fill="none" stroke="#C6FF3D" stroke-width="3" stroke-linecap="round" opacity="0"></path>
+              </svg>
+            </span>
+            <span class="proc-txt">
+              <span class="proc-num" data-i18n="proc.s2.num">02</span>
+              <h3 class="proc-title" data-i18n="proc.s2.title">Scope &amp; price</h3>
+              <p class="proc-desc" data-i18n="proc.s2.desc">One page, one fixed number, written down before anything is built.</p>
+            </span>
+          </li>
+
+          <li class="proc-step" data-side="right" style="--x:72%;--y:70%">
+            <span class="proc-ic" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <g class="pi-swing">
+                  <rect x="14" y="30" width="92" height="60" rx="8" fill="#080808" stroke="#F4F4F4" stroke-width="2.4"></rect>
+                  <path class="pi-code" d="M46 46 32 60l14 14M74 46l14 14-14 14" fill="none" stroke="#C6FF3D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M58 74h12" stroke="#C6FF3D" stroke-width="4" stroke-linecap="round"></path>
+                </g>
+                <g class="pi-pop"><circle cx="96" cy="26" r="7" fill="#C6FF3D" stroke="#080808" stroke-width="2.2"></circle></g>
+              </svg>
+            </span>
+            <span class="proc-txt">
+              <span class="proc-num" data-i18n="proc.s3.num">03</span>
+              <h3 class="proc-title" data-i18n="proc.s3.title">Build</h3>
+              <p class="proc-desc" data-i18n="proc.s3.desc">A staging link from day three, updated every few days, on your own phone.</p>
+            </span>
+          </li>
+
+          <li class="proc-step" data-side="left" style="--x:32%;--y:90%">
+            <span class="proc-ic" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <g class="pi-lift">
+                  <path d="M60 10c15 12 23 31 23 50L60 82 37 60c0-19 8-38 23-50Z" fill="#F4F4F4" stroke="#080808" stroke-width="2.4" stroke-linejoin="round"></path>
+                  <circle cx="60" cy="42" r="8" fill="#C6FF3D" stroke="#080808" stroke-width="2.4"></circle>
+                  <path d="M38 62 24 78v-16M82 62l14 16V78" fill="#F4F4F4" stroke="#080808" stroke-width="2.4" stroke-linejoin="round"></path>
+                </g>
+                <g class="pi-puffs" fill="#C6FF3D"><circle cx="48" cy="96" r="6"></circle><circle cx="60" cy="103" r="8"></circle><circle cx="72" cy="96" r="6"></circle></g>
+              </svg>
+            </span>
+            <span class="proc-txt">
+              <span class="proc-num" data-i18n="proc.s4.num">04</span>
+              <h3 class="proc-title" data-i18n="proc.s4.title">Launch</h3>
+              <p class="proc-desc" data-i18n="proc.s4.desc">I deploy it, hand over the repository, and fix anything that breaks for fourteen days.</p>
+            </span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+<section class="section" id="about">
       <div class="wrap about-grid">
         <div class="reveal">
           <!-- EDIT: this is the one paragraph that should sound like you -->
-          <p class="about-lead">
+          <p class="about-lead" data-i18n="about.lead">
             I like the moment a messy layout turns into something that
             <em>just works</em> — on a laptop, on a phone, and in Arabic.
           </p>
-          <p class="about-body">
+          <p class="about-body" data-i18n="about.body">
             I started with HTML and CSS templates in 2024 and kept going from there.
             Now I build full pages and small apps: schedules, dashboards, booking
             flows, print styles. I care about the details you only notice when
@@ -542,17 +642,17 @@
         <div class="reveal" data-delay="100">
           <!-- EDIT: add or remove chips to match what you actually use -->
           <ul class="skills">
-            <li class="chip">HTML</li>
-            <li class="chip">CSS</li>
-            <li class="chip">JavaScript</li>
-            <li class="chip">React <span class="chip-note">learning</span></li>
-            <li class="chip">Responsive design</li>
-            <li class="chip">Arabic RTL UI</li>
-            <li class="chip">Git &amp; GitHub</li>
-            <li class="chip">TypeScript <span class="chip-note">basics</span></li>
+            <li class="chip"><bdi dir="ltr">HTML</bdi></li>
+            <li class="chip"><bdi dir="ltr">CSS</bdi></li>
+            <li class="chip"><bdi dir="ltr">JavaScript</bdi></li>
+            <li class="chip" data-i18n="chip.react">React <span class="chip-note">learning</span></li>
+            <li class="chip" data-i18n="chip.responsive">Responsive design</li>
+            <li class="chip" data-i18n="chip.rtl">Arabic RTL UI</li>
+            <li class="chip"><bdi dir="ltr">Git &amp; GitHub</bdi></li>
+            <li class="chip" data-i18n="chip.ts">TypeScript <span class="chip-note">basics</span></li>
           </ul>
 
-          <p class="note">Open to freelance work and junior frontend roles. Remote or in Assiut.</p>
+          <p class="note" data-i18n="about.note">Open to freelance work and junior frontend roles. Remote or in Assiut.</p>
         </div>
       </div>
     </section>
@@ -560,23 +660,23 @@
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact">
       <div class="wrap reveal">
-        <p class="eyebrow">Contact</p>
-        <h2 class="contact-title">
+        <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+        <h2 class="contact-title" data-i18n="contact.title">
           Got a project?<br />
           <span class="dim">Let's build it.</span>
         </h2>
         <!-- EDIT: your real email, in both places -->
-        <a class="btn btn-lime btn-big magnetic" href="mailto:codemarvei11@gmail.com">codemarvei11@gmail.com <span class="arr">→</span></a>
+        <a class="btn btn-lime btn-big magnetic" href="mailto:codemarvei11@gmail.com"><bdi dir="ltr">codemarvei11@gmail.com</bdi> <span class="arr">→</span></a>
 
         <!-- EDIT: your WhatsApp number. 20 is Egypt's country code and the leading 0 is dropped. -->
         <a class="contact-wa magnetic" href="https://wa.me/201284717220" target="_blank" rel="noopener">
           <span class="wa-dot"></span>
-          <span>WhatsApp</span>
-          <strong>01284717220</strong>
+          <span data-i18n="contact.wa">WhatsApp</span>
+          <strong><bdi dir="ltr">01284717220</bdi></strong>
           <span class="arr">↗</span>
         </a>
 
-        <p class="contact-sub">Or find me on <a href="https://github.com/omar-tech1" target="_blank" rel="noopener">GitHub</a>.</p>
+        <p class="contact-sub" data-i18n="contact.sub">Or find me on <a href="https://github.com/omar-tech1" target="_blank" rel="noopener">GitHub</a>.</p>
       </div>
     </section>
 
@@ -584,9 +684,9 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>© 2026 Omar Mohamed</span>
+      <span data-i18n="footer.copy">© 2026 Omar Mohamed</span>
       <!-- EDIT: your footer tagline -->
-      <span>Frontend developer · </span>
+      <span data-i18n="footer.tag">Frontend developer · </span>
     </div>
   </footer>
 
@@ -598,7 +698,7 @@
     <span class="music-ring"></span>
     <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.2v13.6L19 12 8.5 5.2z" /></svg>
     <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.3" /><rect x="13.4" y="5" width="3.6" height="14" rx="1.3" /></svg>
-    <span class="music-label">Play music</span>
+    <span class="music-label" data-i18n="music.label">Play music</span>
   </button>
 
   <script src="script.js"></script>
