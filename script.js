@@ -458,7 +458,6 @@ if (track && musicBtn) {
     'footer.tag': 'مطوّر مواقع ·',
     'music.label': 'تشغيل الموسيقى',
     'pill.work': 'متاح للعمل',
-    'hero.scroll': 'انزل',
     'work.seeAll': 'شاهد الكل <span>←</span>',
     'mq.html': 'HTML',
     'mq.css': 'CSS',
