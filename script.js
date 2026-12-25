@@ -465,7 +465,8 @@ if (track && musicBtn) {
     'mq.react': 'React',
     'mq.responsive': 'تصميم متجاوب',
     'mq.rtl': 'واجهات عربية',
-    'mq.git': 'Git، GitHub'
+    'mq.git': 'Git، GitHub',
+    'om.badge': 'اشتغل معايا'
   };
 
   // Latin runs inside Arabic get isolated so the waw never glues to them

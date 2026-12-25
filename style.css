@@ -247,6 +247,79 @@ a { color: inherit; }
   min-height: min(70vh, 640px);
 }
 
+/* hanging badge — a slow pendulum above the headline */
+.om-pendant {
+  position: absolute;
+  top: 0;
+  inset-inline-start: max(14px, calc((100vw - min(1240px, 92vw)) / 2));
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  animation: om-swing 1.7s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 1;
+}
+.om-thread {
+  width: 1px;
+  height: 96px;
+  background: linear-gradient(180deg, rgba(244, 244, 244, 0.05) 0%, rgba(244, 244, 244, 0.08) 38%, rgba(244, 244, 244, 0.5) 78%, rgba(244, 244, 244, 0.62) 100%);
+}
+.om-bob {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 14px;
+  background: #0d0d0f;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--lime);
+}
+.om-bob::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #0d0d0f;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+@keyframes om-swing {
+  from { transform: rotate(-4.5deg); }
+  to   { transform: rotate(4.5deg); }
+}
+html[lang="ar"] .om-bob {
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 0 16px;
+}
+@media (max-width: 1100px) {
+  .om-thread { height: 74px; }
+  .om-bob { height: 38px; font-size: 10.5px; padding: 0 16px; }
+}
+@media (max-width: 860px) {
+  .om-pendant { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .om-pendant { animation: none; transform: rotate(2deg); }
+}
+
 .hero-text {
   position: relative;
   z-index: 3;
